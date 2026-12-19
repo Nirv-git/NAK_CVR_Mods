@@ -531,7 +531,7 @@ public class BlackoutController : MonoBehaviour
 
     public IEnumerator SetAudioTo(float value, float duration)
     {
-        float starting = MetaPort.Instance.settings.GetSettingsFloat("AudioMaster");
+        float starting = MetaPort.Instance.settings.GetSettingsFloat("AudioMasterLevel");
         if (starting == value)
             yield break;
         Blackout.Logger.Msg($"AudioMaster Starting:{starting:F2}");
@@ -543,14 +543,14 @@ public class BlackoutController : MonoBehaviour
         while (Time.time < endTime)
         {
             float newValue = Mathf.Lerp(starting, value, (Time.time - startime) / (endTime - startime));
-            MetaPort.Instance.settings.SetSettingsInt("AudioMaster", (int)newValue);
-            ViewManager.OnSingleSettingUpdated("AudioMaster", newValue.ToString());
+            MetaPort.Instance.settings.SetSettingsInt("AudioMasterLevel", (int)newValue);
+            ViewManager.OnSingleSettingUpdated("AudioMasterLevel", newValue.ToString());
             Blackout.Logger.Msg($"AudioMaster:{newValue:F2}");
             yield return new WaitForSeconds(.5f);
         }
-        MetaPort.Instance.settings.SetSettingsInt("AudioMaster", (int)value);
-        ViewManager.OnSingleSettingUpdated("AudioMaster", value.ToString());
-        Blackout.Logger.Msg($"AudioMaster-Final:{value:F2} | Readback {MetaPort.Instance.settings.GetSettingsFloat("AudioMaster")}");
+        MetaPort.Instance.settings.SetSettingsInt("AudioMasterLevel", (int)value);
+        ViewManager.OnSingleSettingUpdated("AudioMasterLevel", value.ToString());
+        Blackout.Logger.Msg($"AudioMaster-Final:{value:F2} | Readback {MetaPort.Instance.settings.GetSettingsFloat("AudioMasterLevel")}");
         CohtmlHud.Instance.ViewDropTextImmediate("Blackout", "Master Audio Changed", $"Master Audio Set to {(int)value}");
 
     }

@@ -33,7 +33,7 @@ public class Blackout : MelonMod
     public static readonly MelonPreferences_Entry<bool> resetVolOnLaunch =
         CategoryBlackout.CreateEntry("resetVolOnLaunch", true, "Reset Volume on Game start", description: "Set Master Volume back to Normal level at game launch");
     public static readonly MelonPreferences_Entry<float> masterVolNormal =
-        CategoryBlackout.CreateEntry("masterVolNormal", -1f, "Normal Master Volume", description: "Master Volume when not Sleeping");
+        CategoryBlackout.CreateEntry("masterVolLevelNormal", -1f, "Normal Master Volume", description: "Master Volume when not Sleeping");
     public static readonly MelonPreferences_Entry<float> masterVolSleep =
         CategoryBlackout.CreateEntry("masterVolSleep", 10f, "Sleep Master Volume", description: "Master Volume when Sleeping");
 
@@ -184,11 +184,11 @@ public class Blackout : MelonMod
         UpdateAllSettings();
         OnEnabled();
 
-        if(masterVolNormal.Value < 0f ) masterVolNormal.Value = MetaPort.Instance.settings.GetSettingsFloat("AudioMaster");
+        if(masterVolNormal.Value < 0f ) masterVolNormal.Value = MetaPort.Instance.settings.GetSettingsFloat("AudioMasterLevel");
         else if (resetVolOnLaunch.Value)
         { //Set to default after game launch
-            MetaPort.Instance.settings.SetSettingsInt("AudioMaster", (int)masterVolNormal.Value);
-            ViewManager.OnSingleSettingUpdated("AudioMaster", masterVolNormal.Value.ToString());
+            MetaPort.Instance.settings.SetSettingsInt("AudioMasterLevel", (int)masterVolNormal.Value);
+            ViewManager.OnSingleSettingUpdated("AudioMasterLevel", masterVolNormal.Value.ToString());
         }
 
         CVRGameEventSystem.QuickMenu.OnOpen.AddListener(() =>
